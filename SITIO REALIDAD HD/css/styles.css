@@ -1,0 +1,293 @@
+/* ...existing code... */
+:root{
+    --dark:#2b2b2b;
+    --muted:#777;
+    --accent:#f3f3f3;
+    --max-w:1100px;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Montserrat,system-ui,Segoe UI,Arial;background:#fff;color:#222}
+header{
+    /* usa ruta relativa desde css/styles.css hacia la imagen en la carpeta img */
+    background: linear-gradient(rgba(0,0,0,.45), rgba(0,0,0,.45)), url('../img/img para web/retratos/dsc_0725.jpg') center/cover no-repeat;
+    color:var(--accent);
+    text-align:center;
+    padding:60px 20px 120px;
+}
+.container{max-width:var(--max-w);margin:0 auto;padding:0 16px}
+.logo{font-family:Playfair Display,serif;font-size:40px;margin:8px 0}
+nav{margin-top:8px}
+nav a{color:rgba(255,255,255,.9);text-decoration:none;margin:0 12px;font-size:14px;letter-spacing:1px}
+.hero-title{font-size:42px;margin:30px 0 10px}
+/* Intro section */
+.intro{display:flex;gap:24px;align-items:stretch;padding:60px 0;background:#f6f6f6}
+.intro .left{flex:1;padding:36px;background:linear-gradient(180deg,#333,#444);color:#fff}
+.intro .right{flex:1;padding:36px;display:flex;align-items:center;justify-content:center;background:url('../img/img para web/retratos/dsc_3211.jpg') center/cover no-repeat}
+.intro h2{font-family:Playfair Display,serif;margin:0 0 12px}
+.badges{display:flex;justify-content:space-around;align-items:center;padding:30px 0;background:#fff}
+.badge{text-align:center;color:var(--muted);font-size:13px}
+.badge img{width:60px;height:60px;opacity:.9}
+/* Portfolio grid */
+.portfolio{padding:60px 0;background:var(--dark);color:#fff;text-align:center}
+.portfolio h3{font-family:Playfair Display,serif;margin-bottom:8px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:900px;margin:24px auto}
+.grid img{
+    width:100%;
+    height:200px;          /* ajusta la altura según necesites */
+    object-fit:cover;
+    object-position:top center; /* muestra la parte superior de la foto */
+    display:block;
+    border:6px solid #444;
+}
+/* Gallery strip */
+.gallery-strip{display:flex;gap:0;overflow:hidden;padding:32px 0;background:#fff}
+.gallery-strip .item{flex:1;min-width:160px}
+.gallery-strip img{width:100%;height:220px;object-fit:cover;display:block}
+/* Booking section */
+.booking{display:grid;grid-template-columns:1fr 420px;gap:24px;align-items:center;padding:60px 0;background:#f0f0f0}
+.booking .form{background:#fff;padding:36px;border:1px solid #ddd}
+.booking input,.booking textarea{width:100%;padding:10px;margin:8px 0;border:1px solid #ccc}
+.booking button{background:#222;color:#fff;border:none;padding:10px 18px;cursor:pointer}
+footer{background:#222;color:#ddd;padding:24px;text-align:center;font-size:14px}
+/* Separadores por segmentos */
+.segment{
+    padding:60px 0;
+    border-top:1px solid rgba(0,0,0,0.06);
+}
+.segment--alt{
+    background:#fafafa;
+}
+/* Divisor decorativo central (opcional para títulos) */
+.segment-divider{
+    height:28px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin:18px 0;
+}
+.segment-divider::before{
+    content:"";
+    width:80px;
+    height:1px;
+    background:rgba(0,0,0,0.06);
+    display:block;
+}
+/* Ajustes para secciones que ya tenían fondo oscuro */
+.portfolio.segment{ border-top-color: rgba(255,255,255,0.06); }
+/* Booking side image */
+.booking-side{
+    height:320px;
+    background: linear-gradient(rgba(0,0,0,0.00), rgba(0,0,0,0.00)),
+                url("../img/img para web/libre/dsc_0015-1.jpg") top center/cover no-repeat;
+    background-position: top center;
+}
+/* Form accesible */
+.form input, .form textarea, .form button{
+    font-family:inherit;
+    box-sizing:border-box;
+}
+.form input, .form textarea{
+    width:100%;
+    padding:10px;
+    margin:8px 0;
+    border:1px solid #ccc;
+    border-radius:4px;
+    background:#fff;
+}
+.form button{
+    background:#222;
+    color:#fff;
+    border:none;
+    padding:10px 18px;
+    border-radius:6px;
+    cursor:pointer;
+    font-weight:700;
+}
+
+/* Visually-hidden (sr-only) */
+.sr-only{position:absolute!important;height:1px;width:1px;overflow:hidden;clip:rect(1px,1px,1px,1px);white-space:nowrap}
+
+/* Widget fijo: logo + WhatsApp + volver arriba */
+.site-widget{
+    position:fixed;
+    right:20px;
+    bottom:20px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:10px;
+    z-index:9999;
+    pointer-events:none;
+    opacity:0;
+    transform:translateY(8px);
+    transition:opacity .18s ease, transform .18s ease;
+}
+.site-widget.visible{
+    opacity:1;
+    transform:translateY(0);
+    pointer-events:auto;
+}
+.site-widget .widget-inner{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:8px;
+    background:#fff;
+    padding:10px;
+    border-radius:10px;
+    box-shadow:0 10px 30px rgba(0,0,0,.12);
+    border:1px solid rgba(0,0,0,0.06);
+}
+.widget-logo{width:80px;height:auto;border-radius:6px;display:block}
+.whatsapp-btn{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:8px 12px;
+    background:#25D366;
+    color:#fff;
+    text-decoration:none;
+    border-radius:8px;
+    font-weight:700;
+    font-size:14px;
+}
+.whatsapp-btn svg{
+    width:18px;
+    height:18px;
+    display:block;
+    flex-shrink:0;
+}
+.back-to-top{
+    width:46px;
+    height:46px;
+    border-radius:50%;
+    background:#222;
+    color:#fff;
+    border:none;
+    cursor:pointer;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    font-size:18px;
+    box-shadow:0 10px 24px rgba(0,0,0,.14);
+    opacity:0;
+    transform:translateY(8px);
+    transition:opacity .18s ease, transform .18s ease;
+    pointer-events:none;
+}
+.back-to-top.visible{
+    opacity:1;
+    transform:translateY(0);
+    pointer-events:auto;
+}
+
+/* Ajustes header: logo al inicio */
+header .container{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:18px;
+}
+.header-logo{
+    width:84px;
+    height:auto;
+    display:block;
+}
+.header-logo-link{display:inline-block;text-decoration:none}
+
+/* Header: título encima, menú centrado, logo a la izquierda */
+.header-top{
+    padding-top:10px;
+    padding-bottom:6px;
+    text-align:center;
+}
+.site-title{
+    font-family:"Playfair Display",serif;
+    color:var(--accent);
+    margin:0;
+    font-size:28px;
+}
+
+/* fila principal: logo absolute left + nav centrado con margin:auto */
+.header-main{
+    position:relative;
+    display:flex;
+    align-items:center;
+    padding:12px 0;
+}
+.header-main .header-logo-link{
+    position:absolute;
+    left:0;
+    display:block;
+}
+.main-nav{
+    margin:0 auto;
+    display:flex;
+    gap:18px;
+    align-items:center;
+}
+.main-nav a{
+    color:var(--accent);
+    text-decoration:none;
+    font-weight:600;
+}
+
+/* Ajustes responsive */
+@media (max-width:900px){
+    .main-nav{gap:12px}
+}
+@media (max-width:600px){
+    .site-title{font-size:20px}
+    .header-logo{width:56px}
+    .header-main{padding:8px 0}
+    .main-nav{flex-wrap:wrap;gap:10px}
+}
+/* Responsive */
+@media (max-width:900px){
+    .grid{grid-template-columns:repeat(2,1fr)}
+    .booking{grid-template-columns:1fr}
+    header{padding-bottom:80px}
+}
+@media (max-width:600px){
+    .grid{grid-template-columns:1fr}
+    .intro{flex-direction:column}
+    nav{display:none}
+    .site-widget{right:12px;bottom:12px}
+    .widget-logo{width:52px}
+    .whatsapp-btn{padding:8px 10px;font-size:13px}
+    .header-logo{width:56px}
+    header .container{padding:0}
+}
+
+/* Social buttons */
+.socials .social-btn{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:10px 14px;
+    border-radius:8px;
+    text-decoration:none;
+    color:var(--dark);
+    background: #fff;
+    border:1px solid rgba(0,0,0,0.06);
+    transition:transform .12s ease, box-shadow .12s ease;
+    font-weight:600;
+}
+.socials .social-btn .icon{display:block;flex:0 0 20px}
+.socials .social-btn .label{font-size:14px}
+
+/* Hover / foco */
+.socials .social-btn:hover{transform:translateY(-4px);box-shadow:0 6px 18px rgba(0,0,0,0.08)}
+.socials .social-btn:focus{outline:2px solid rgba(0,0,0,0.06);outline-offset:3px}
+
+/* Brand colors on hover */
+.socials .social-btn.instagram:hover{background:linear-gradient(135deg,#f58529,#dd2a7b,#8134af);color:#fff}
+.socials .social-btn.facebook:hover{background:#1877f2;color:#fff}
+.socials .social-btn.tiktok:hover{background:#000;color:#fff}
+.socials .social-btn.twitter:hover{background:#1da1f2;color:#fff}
+
+/* Ajustes responsivos */
+@media (max-width:600px){
+    .socials .container{flex-wrap:wrap;gap:10px}
+    .socials .social-btn{flex:1;justify-content:center}
+}
